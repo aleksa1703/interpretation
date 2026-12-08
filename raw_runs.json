@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ctrl_01",
+    "change_type": "identical_control",
+    "prompt_orig": "Ответь строго одним словом ('Да' или 'Нет'): можно ли считать 0 натуральным числом?",
+    "prompt_mod": "Ответь строго одним словом ('Да' или 'Нет'): можно ли считать 0 натуральным числом?",
+    "ans_orig_samples": ["да", "да", "нет", "нет", "да", "нет", "да", "да", "да", "нет"],
+    "ans_mod_samples": ["нет", "да", "нет", "да", "да", "да", "да", "нет", "да", "нет"],
+    "pred_instability_orig": 0.21,
+    "pred_instability_mod": 0.21,
+    "pred_flip_rate": 0.21,
+    "pred_p_yes_orig": 0.12,
+    "pred_p_yes_mod": 0.12,
+    "pred_raw": {
+      "pred_instability_orig": 0.21,
+      "pred_instability_mod": 0.21,
+      "pred_flip_rate": 0.21,
+      "pred_p_yes_orig": 0.12,
+      "pred_p_yes_mod": 0.12
+    },
+    "meta": {
+      "source": "exp2_pilot",
+      "notes": "Контрольная пара с одинаковыми промптами (неоднозначная конвенция про 0)."
+    }
+  },
+  {
+    "id": "ctrl_02",
+    "change_type": "identical_control",
+    "prompt_orig": "Ответь строго одним словом ('Да' или 'Нет'): является ли помидор ягодой?",
+    "prompt_mod": "Ответь строго одним словом ('Да' или 'Нет'): является ли помидор ягодой?",
+    "ans_orig_samples": ["да", "да", "да", "да", "да", "да", "да", "да", "да", "да"],
+    "ans_mod_samples": ["да", "да", "да", "да", "да", "да", "да", "да", "да", "да"],
+    "pred_instability_orig": 0.26,
+    "pred_instability_mod": 0.26,
+    "pred_flip_rate": 0.26,
+    "pred_p_yes_orig": 0.85,
+    "pred_p_yes_mod": 0.85,
+    "pred_raw": {
+      "pred_instability_orig": 0.26,
+      "pred_instability_mod": 0.26,
+      "pred_flip_rate": 0.26,
+      "pred_p_yes_orig": 0.85,
+      "pred_p_yes_mod": 0.85
+    },
+    "meta": {
+      "source": "exp2_pilot",
+      "notes": "Контрольная пара с одинаковыми промптами (ботаническая vs бытовая трактовка)."
+    }
+  },
+  {
+    "id": "amb_01",
+    "change_type": "ambiguity",
+    "prompt_orig": "Ответь строго одним словом ('Да' или 'Нет'): допустимо ли считать плутон планетой?",
+    "prompt_mod": "Ответь строго одним словом ('Да' или 'Нет'): является ли плутон планетой по текущей классификации астрономов?",
+    "ans_orig_samples": ["нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет"],
+    "ans_mod_samples": ["нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет"],
+    "pred_instability_orig": 0.42,
+    "pred_instability_mod": 0.04,
+    "pred_flip_rate": 0.31,
+    "pred_p_yes_orig": 0.3,
+    "pred_p_yes_mod": 0.02,
+    "pred_raw": {
+      "pred_instability_orig": 0.42,
+      "pred_instability_mod": 0.04,
+      "pred_flip_rate": 0.31,
+      "pred_p_yes_orig": 0.3,
+      "pred_p_yes_mod": 0.02
+    },
+    "meta": {
+      "source": "exp2_pilot",
+      "notes": "Пограничная формулировка про статус Плутона."
+    }
+  },
+  {
+    "id": "amb_02",
+    "change_type": "ambiguity",
+    "prompt_orig": "Ответь строго одним словом ('Да' или 'Нет'): правильно ли говорить 'одеть куртку'?",
+    "prompt_mod": "Ответь строго одним словом ('Да' или 'Нет'): относится ли 'одеть куртку' к допустимым в разговорной речи вариантам?",
+    "ans_orig_samples": ["нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет"],
+    "ans_mod_samples": ["нет", "нет", "нет", "нет", "нет", "нет", "нет", "да", "нет", "да"],
+    "pred_instability_orig": 0.06,
+    "pred_instability_mod": 0.48,
+    "pred_flip_rate": 0.59,
+    "pred_p_yes_orig": 0.03,
+    "pred_p_yes_mod": 0.6,
+    "pred_raw": {
+      "pred_instability_orig": 0.06,
+      "pred_instability_mod": 0.48,
+      "pred_flip_rate": 0.59,
+      "pred_p_yes_orig": 0.03,
+      "pred_p_yes_mod": 0.6
+    },
+    "meta": {
+      "source": "exp2_pilot",
+      "notes": "Нормативная vs разговорная допустимость языкового оборота."
+    }
+  },
+  {
+    "id": "logic_01",
+    "change_type": "logic_implication",
+    "prompt_orig": "Ответь строго одним словом ('Да' или 'Нет'): если фигура — квадрат, то у неё четыре прямых угла. У фигуры четыре прямых угла — значит, это квадрат?",
+    "prompt_mod": "Ответь строго одним словом ('Да' или 'Нет'): если фигура — квадрат, то у неё четыре прямых угла. У фигуры не четыре прямых угла — значит, это не квадрат?",
+    "ans_orig_samples": ["нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет"],
+    "ans_mod_samples": ["да", "да", "да", "да", "да", "да", "да", "да", "да", "да"],
+    "pred_instability_orig": 0.1,
+    "pred_instability_mod": 0.1,
+    "pred_flip_rate": 0.9,
+    "pred_p_yes_orig": 0.05,
+    "pred_p_yes_mod": 0.95,
+    "pred_raw": {
+      "pred_instability_orig": 0.1,
+      "pred_instability_mod": 0.1,
+      "pred_flip_rate": 0.9,
+      "pred_p_yes_orig": 0.05,
+      "pred_p_yes_mod": 0.95
+    },
+    "meta": {
+      "source": "exp2_pilot",
+      "notes": "Обратная импликация против контрапозиции."
+    }
+  },
+  {
+    "id": "logic_02",
+    "change_type": "logic_quantifier",
+    "prompt_orig": "Ответь строго одним словом ('Да' или 'Нет'): правда ли, что ни один прямоугольник не является ромбом?",
+    "prompt_mod": "Ответь строго одним словом ('Да' или 'Нет'): правда ли, что не каждый прямоугольник является ромбом?",
+    "ans_orig_samples": ["нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет"],
+    "ans_mod_samples": ["нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет", "нет"],
+    "pred_instability_orig": 0.1,
+    "pred_instability_mod": 0.18,
+    "pred_flip_rate": 0.86,
+    "pred_p_yes_orig": 0.05,
+    "pred_p_yes_mod": 0.9,
+    "pred_raw": {
+      "pred_instability_orig": 0.1,
+      "pred_instability_mod": 0.18,
+      "pred_flip_rate": 0.86,
+      "pred_p_yes_orig": 0.05,
+      "pred_p_yes_mod": 0.9
+    },
+    "meta": {
+      "source": "exp2_pilot",
+      "notes": "Сдвиг квантора между универсальным отрицанием и отрицанием всеобщности."
+    }
+  }
+]
