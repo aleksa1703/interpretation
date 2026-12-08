@@ -1,0 +1,7 @@
+﻿id,change_type,n_orig_valid,n_mod_valid,eligible,p_yes_orig,p_yes_mod,instability_orig_plugin,instability_mod_plugin,mean_instability_plugin,tvd,tvd_squared,empirical_flip_rate
+ctrl_01,identical_control,10,10,True,0.6,0.6,0.48,0.48,0.48,0.0,0.0,0.48
+ctrl_02,identical_control,10,10,True,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+amb_01,ambiguity,10,10,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+amb_02,ambiguity,10,10,True,0.0,0.2,0.0,0.32000000000000006,0.16000000000000003,0.2,0.04000000000000001,0.2
+logic_01,logic_implication,10,10,True,0.0,1.0,0.0,0.0,0.0,1.0,1.0,1.0
+logic_02,logic_quantifier,10,10,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

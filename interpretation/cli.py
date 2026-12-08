@@ -147,6 +147,9 @@ def main():
         }
         args.out.mkdir(parents=True, exist_ok=False)
         _write_tables(args.out, rows, summary)
+        if args.mode == "repeated":
+            from .publication import write_tables
+            write_tables(rows, groups, args.out)
         plots = []
         if not args.no_plots and args.mode != "legacy":
             from .plots import render_plots

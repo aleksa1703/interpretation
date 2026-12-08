@@ -27,7 +27,7 @@ def _save(plt, figure, destination, name, mode):
         label = "СИНТЕТИЧЕСКИЕ ДАННЫЕ"
         figure.suptitle(f"{title} · {label}" if title else label, fontsize=11)
     for extension in ("png", "pdf"):
-        figure.savefig(destination / f"{name}.{extension}", dpi=240,
+        figure.savefig(destination / f"{name}.{extension}", dpi=300,
                        metadata={"CreationDate": None} if extension == "pdf" else None)
     plt.close(figure)
 
@@ -123,5 +123,63 @@ def render_plots(rows, groups, output, mode):
         _categories(plt, group, destination, mode)
         _decomposition(plt, eligible, destination, mode)
         _prediction_panels(plt, eligible, group["overall"]["comparisons"], destination, mode)
+        if mode == "repeated":
+            _pair_profiles(plt, eligible, destination, mode)
+            _consistency(plt, eligible, destination, mode)
         rendered.append(destination.name)
     return rendered
+
+
+def _pair_profiles(plt, rows, destination, mode):
+    """Show observations and available predictions on the same pair axis."""
+    profiles = (
+        ("05_flip_by_pair", "FLIP-RATE по парам", ("empirical_flip_rate",)),
+        ("06_instability_by_pair", "Нестабильность по парам",
+         ("instability_orig_plugin", "instability_mod_plugin")),
+        ("07_tvd_by_pair", "TVD по парам", ("tvd",)),
+    )
+    x = list(range(len(rows)))
+    for filename, title, metrics in profiles:
+        fig, panels = plt.subplots(1, len(metrics), squeeze=False,
+                                   figsize=(max(8, len(rows) * .55) * len(metrics), 4.5),
+                                   layout="constrained")
+        for axis, field in zip(panels[0], metrics):
+            series = {"Наблюдение": (field, "#232323", "o")}
+            for method, name in MODEL_PREDICTIONS[field].items():
+                label, color = METHODS[method]
+                series[label] = (name, color, "^" if method == "direct" else "s")
+            offsets = [(index - (len(series) - 1) / 2) * .17 for index in range(len(series))]
+            for offset, (label, (name, color, marker)) in zip(offsets, series.items()):
+                points = [(index + offset, row[name]) for index, row in enumerate(rows)
+                          if row[name] is not None]
+                if points:
+                    axis.scatter(*zip(*points), label=f"{label} (n={len(points)})",
+                                 color=color, marker=marker, s=56)
+            axis.set(xticks=x, xticklabels=[row["id"] for row in rows],
+                     ylabel="Вероятность" if field != "tvd" else "TVD",
+                     ylim=(-.04, 1.04), title=LABELS[field])
+            axis.tick_params(axis="x", labelrotation=35 if len(rows) > 8 else 0)
+            axis.grid(axis="y", alpha=.2)
+            axis.legend(loc="upper center", bbox_to_anchor=(.5, -.11), ncol=len(series))
+        fig.suptitle(title)
+        _save(plt, fig, destination, filename, mode)
+
+
+def _consistency(plt, rows, destination, mode):
+    fig, axis = plt.subplots(figsize=(max(8, len(rows) * .65), 4.5), layout="constrained")
+    fields = (
+        ("consistency_error_instability_orig", "Нестабильность исходного", "#17658B", "o"),
+        ("consistency_error_instability_mod", "Нестабильность изменённого", "#C4511B", "^"),
+        ("consistency_error_flip", "FLIP-RATE", "#35785B", "s"),
+    )
+    for offset, (field, label, color, marker) in zip((-.17, 0, .17), fields):
+        points = [(i + offset, row[field]) for i, row in enumerate(rows) if row[field] is not None]
+        if points:
+            axis.scatter(*zip(*points), label=f"{label} (n={len(points)})", color=color, marker=marker)
+    axis.set(xticks=range(len(rows)), xticklabels=[row["id"] for row in rows],
+             ylabel="|Прямой − производный прогноз|", title="Согласованность самопрогнозов")
+    axis.set_ylim(bottom=-.0002)
+    if axis.collections:
+        axis.legend()
+    axis.grid(axis="y", alpha=.2)
+    _save(plt, fig, destination, "08_consistency", mode)
